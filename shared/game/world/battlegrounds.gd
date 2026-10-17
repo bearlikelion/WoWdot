@@ -197,6 +197,9 @@ func _on_packet_received(opcode: String, payload: PackedByteArray) -> void:
 			_read_status(reader)
 		"SMSG_GROUP_JOINED_BATTLEGROUND":
 			refused.emit(reader.u32())
+		"SMSG_BATTLEGROUND_PLAYER_JOINED", "SMSG_BATTLEGROUND_PLAYER_LEFT":
+			if in_battle():
+				request_scores()
 		"SMSG_INIT_WORLD_STATES":
 			reader.u32()
 			reader.u32()

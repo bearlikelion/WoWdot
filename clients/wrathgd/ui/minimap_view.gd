@@ -149,3 +149,8 @@ func _on_packet_received(opcode: String, payload: PackedByteArray) -> void:
 	elif opcode == "SMSG_GOSSIP_POI" and payload.size() >= 12:
 		_poi = Vector2(payload.decode_float(4), payload.decode_float(8))
 		queue_redraw()
+	elif opcode == "SMSG_DEATH_RELEASE_LOC" and payload.size() >= 16:
+		var map_id: int = payload.decode_s32(0)
+		_poi = Vector2.INF if map_id < 0 \
+		else Vector2(payload.decode_float(4), payload.decode_float(8))
+		queue_redraw()
