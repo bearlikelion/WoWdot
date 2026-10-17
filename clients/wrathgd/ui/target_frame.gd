@@ -24,6 +24,7 @@ const FRIENDLY_PLAYER: Color = Color(0.0, 0.0, 1.0)
 const THREAT_COLORS: Array[Color] = [
 	Color(0.69, 0.69, 0.69), Color(1.0, 1.0, 0.47), Color(1.0, 0.6, 0.0), Color(1.0, 0.0, 0.0),
 ]
+const BOSS_BORDER: String = "Interface\\TargetingFrame\\UI-UnitFrame-Boss.blp"
 const BORDERS: Dictionary[Rank, String] = {
 	Rank.NORMAL: "Interface\\TargetingFrame\\UI-TargetingFrame.blp",
 	Rank.ELITE: "Interface\\TargetingFrame\\UI-TargetingFrame-Elite.blp",
@@ -31,6 +32,9 @@ const BORDERS: Dictionary[Rank, String] = {
 	Rank.WORLD_BOSS: "Interface\\TargetingFrame\\UI-TargetingFrame-Elite.blp",
 	Rank.RARE: "Interface\\TargetingFrame\\UI-TargetingFrame-Rare.blp",
 }
+
+# A boss frame draws the boss border, no auras and no target of target.
+@export var boss: bool = false
 
 var _border_art: Dictionary[Rank, AtlasTexture] = {}
 var _target_of_target: TargetOfTargetFrame
@@ -69,15 +73,16 @@ func _ready() -> void:
 		%TargetFrameTextureFramePVPIcon, %TargetFrameDropDown,
 	]:
 		part.hide()
-	_target_of_target = TARGET_OF_TARGET.instantiate()
-	_target_of_target.name = "TargetFrameToT"
-	add_child(_target_of_target)
-	_target_of_target.unit_selected.connect(unit_selected.emit)
-	for i: int in MAX_TARGET_BUFFS:
+	if not boss:
+		_target_of_target = TARGET_OF_TARGET.instantiate()
+		_target_of_target.name = "TargetFrameToT"
+		add_child(_target_of_target)
+		_target_of_target.unit_selected.connect(unit_selected.emit)
+	for i: int in (0 if boss else MAX_TARGET_BUFFS):
 		var aura_button: Control = _place_aura(BUFF_BUTTON, %TargetFrameBuffs, i)
 		_buffs.append(aura_button)
 		_buff_icons.append(aura_button.get_node("Icon"))
-	for i: int in MAX_TARGET_DEBUFFS:
+	for i: int in (0 if boss else MAX_TARGET_DEBUFFS):
 		var aura_button: Control = _place_aura(DEBUFF_BUTTON, %TargetFrameDebuffs, i)
 		_debuffs.append(aura_button)
 		_debuff_icons.append(aura_button.get_node("Icon"))
@@ -90,7 +95,7 @@ func _ready() -> void:
 	for rank: Rank in BORDERS:
 		var art: AtlasTexture = normal.duplicate()
 		var file: WowTexture = WowTexture.new()
-		file.file = BORDERS[rank]
+		file.file = BOSS_BORDER if boss else BORDERS[rank]
 		art.atlas = file
 		_border_art[rank] = art
 	super()
@@ -180,6 +185,8 @@ func _update_threat() -> void:
 	flash.self_modulate = THREAT_COLORS[status]
 
 func _update_target_of_target() -> void:
+	if _target_of_target == null:
+		return
 	var session: WowSession = WowClient.session
 	var of_target: int = session.get_field_guid(guid, "UNIT_FIELD_TARGET")
 	_target_of_target.show_unit(of_target if session.has_object(of_target) else 0)

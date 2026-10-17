@@ -77,6 +77,9 @@ var _chat_hover_time: float = 0.0
 @onready var _main_menu_bar: MainMenuBar = %MainMenuBar
 @onready var _player_frame: PlayerFrame = %PlayerFrame
 @onready var _target_frame: TargetFrame = %TargetFrame
+@onready var _boss_frames: Array[TargetFrame] = [
+	%Boss1TargetFrame, %Boss2TargetFrame, %Boss3TargetFrame, %Boss4TargetFrame,
+]
 @onready var _party: PartyFrame = %PartyFrame
 @onready var _unit_menu: DropDownList = %UnitMenu
 @onready var _errors: WowMessageFrame = %UIErrorsFrame
@@ -321,6 +324,10 @@ func _ready() -> void:
 	WowClient.pet.changed.connect(_on_pet_changed)
 	_player_frame.unit_menu_requested.connect(_show_unit_menu)
 	_target_frame.unit_menu_requested.connect(_show_unit_menu)
+	for boss_frame: TargetFrame in _boss_frames:
+		boss_frame.unit_selected.connect(unit_selected.emit)
+		boss_frame.unit_menu_requested.connect(_show_unit_menu)
+	WowClient.encounter.changed.connect(_update_boss_frames)
 	_party.unit_menu_requested.connect(_show_unit_menu)
 	_unit_menu.entry_selected.connect(_on_unit_menu_pressed)
 	_calendar.menu_requested.connect(_open_menu)
@@ -400,6 +407,12 @@ func open_trade_skill(spell_id: int) -> bool:
 
 func show_player(guid: int) -> void:
 	_player_frame.show_unit(guid)
+
+
+func _update_boss_frames() -> void:
+	var units: Array[int] = WowClient.encounter.units
+	for i: int in _boss_frames.size():
+		_boss_frames[i].show_unit(units[i] if i < units.size() else 0)
 
 
 func show_target(guid: int) -> void:

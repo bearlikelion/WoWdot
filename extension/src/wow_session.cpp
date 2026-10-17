@@ -1711,6 +1711,14 @@ void WowSession::handle_world_packet(network::Packet &packet) {
 			}
 			return;
 		}
+		case LogicalOpcode::SMSG_PLAYER_VEHICLE_DATA: {
+			const uint64_t guid = packet.readPackedGuid();
+			if (auto it = objects.find(guid); it != objects.end()) {
+				it->second.vehicle_id = packet.readUInt32();
+				emit_signal("object_updated", static_cast<int64_t>(guid));
+			}
+			return;
+		}
 		case LogicalOpcode::SMSG_DESTROY_OBJECT: {
 			const uint64_t guid = packet.readUInt64();
 			objects.erase(guid);

@@ -1,6 +1,8 @@
 class_name UnitVoice
 extends AudioStreamPlayer3D
 
+const AI_REACTION_HOSTILE: int = 2
+
 # CreatureSoundData columns.
 enum Sound { ATTACK = 1, ATTACK_CRITICAL = 2, WOUND = 3, WOUND_CRITICAL = 4, DEATH = 6, AGGRO = 10 }
 # NPCSounds columns.
@@ -171,7 +173,7 @@ static func _open() -> void:
 			_ground_terrain[ground.get_uint(row, 0)] = terrain as Terrain
 	var session: WowSession = WowClient.session
 	session.melee_swing.connect(_on_melee_swing)
-	session.attack_started.connect(_on_attack_started)
+	session.packet_received.connect(_on_packet_received)
 	session.object_updated.connect(_on_object_updated)
 	session.spell_cast_started.connect(_on_spell_cast_started)
 	session.spell_cast_finished.connect(_on_spell_cast_finished)
@@ -230,9 +232,12 @@ static func _on_melee_swing(
 		struck.play_sound(Sound.WOUND_CRITICAL if critical else Sound.WOUND)
 
 
-static func _on_attack_started(attacker: int, _victim: int) -> void:
-	var voice: UnitVoice = by_guid.get(attacker)
-	if voice and WowClient.session.get_object_type(attacker) == Entities.ObjectType.UNIT:
+static func _on_packet_received(opcode: String, payload: PackedByteArray) -> void:
+	if opcode != "SMSG_AI_REACTION":
+		return
+	var reader: PacketReader = PacketReader.new(payload)
+	var voice: UnitVoice = by_guid.get(reader.u64())
+	if voice and reader.u32() == AI_REACTION_HOSTILE:
 		voice.play_sound(Sound.AGGRO)
 
 
