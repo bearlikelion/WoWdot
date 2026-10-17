@@ -170,6 +170,7 @@ func _run() -> void:
 	_check(not area.is_empty() and not home.contains("$") and home.contains(area),
 			"the hearthstone names the bound home (%s)" % home)
 	await _character_services()
+	await _duplicate_name()
 	_finish()
 
 
@@ -206,6 +207,14 @@ func _character_services() -> void:
 	await _frames(60)
 	if await _log_out():
 		await _rename(RENAMED, CHARACTER)
+
+
+func _duplicate_name() -> void:
+	var dialog: Label = _glue.get_node("%GlueDialog").get_node("%GlueDialogText")
+	var expected: String = WowStrings.get_text("CHAR_CREATE_NAME_IN_USE")
+	WowClient.session.create_character({"name": CHARACTER})
+	await _until(func() -> bool: return dialog.text == expected,
+			"creating a second %s reports the name in use" % CHARACTER)
 
 
 # Entering the world as a character flagged for rename asks for the new name first.

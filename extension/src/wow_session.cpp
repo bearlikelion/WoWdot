@@ -280,6 +280,7 @@ void WowSession::begin_auth() {
 	info.patchVersion = profile.patch;
 	info.build = profile.build;
 	info.locale = locale;
+	info.os = profile.os;
 	// vMaNGOS answers protocol 8 while older MaNGOS cores only take 3, so a protocol failure retries once.
 	info.protocolVersion = auth_attempt == 0 ? AUTH_PROTOCOL : AUTH_PROTOCOL_LEGACY;
 	info.legacyVanillaRealmList = profile.legacy_realm_list;
@@ -1998,7 +1999,8 @@ void WowSession::handle_world_packet(network::Packet &packet) {
 			break;
 	}
 	const char *name = game::OpcodeTable::logicalToName(*op);
-	if (std::strncmp(name, "MSG_MOVE_", 9) == 0 && std::strstr(name, "_ACK") == nullptr && std::strstr(name, "WORLDPORT") == nullptr) {
+	if (std::strncmp(name, "MSG_MOVE_", 9) == 0 && std::strstr(name, "_ACK") == nullptr && std::strstr(name, "WORLDPORT") == nullptr
+			&& std::strcmp(name, "MSG_MOVE_TIME_SKIPPED") != 0) {
 		handle_movement_relay(packet);
 		return;
 	}

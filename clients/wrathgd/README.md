@@ -23,6 +23,7 @@ The login, character list and create screens in [`ui/`](ui) are converted from t
 ## Server setup
 
 WrathGD targets the latest AzerothCore `master` with no source changes and no modules.
+The client reports itself as the Mac build at login, so a stock `Warden.Enabled = 1` server never starts Warden against it.
 The developer server runs from AzerothCore's own `docker-compose.yml` with its published images:
 
 ```sh
@@ -70,7 +71,7 @@ Run one with `godot --headless --path . tests/<name>.tscn`; each prints `<name>:
 | `world_check` | A throwaway character enters the world, walks, runs a GM command, takes a teleport, gains and loses an aura through `SMSG_AURA_UPDATE`, jumps, learns a spell, fails a cast, queries a quest, takes GM damage through the combat log, and logs out. |
 | `model_check` | A character and a creature model: version 264 geometry from the `.skin` beside the model, and a clip whose keys come from a `.anim` beside it. |
 | `terrain_check` | An Azeroth and a Northrend tile with MH2O water. |
-| `glue_check` | The login screen, every race on the create screen, and the world loading round the new character. |
+| `glue_check` | The login screen, every race on the create screen, the world loading round the new character, and the error string for a duplicate name. |
 
 ## References
 
