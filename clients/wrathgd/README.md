@@ -9,10 +9,10 @@ Like [WoWGD](../wowgd), it reads the stock client's MPQs at runtime and ships no
 
 ## Status
 
-Walks around: the client logs in, makes a character and walks around Shadowglen on a stock AzerothCore.
+Plays: the client logs in, makes a character, quests, fights, groups, rides vehicles and runs the 3.3.5 systems (achievements, calendar, dungeon finder, glyphs, barber shop, guild bank, arenas) on a stock AzerothCore.
 One `wowdot` build serves both clients; **Project Settings > wowgd > expansion** is `wotlk` here, which picks the wire build, packet parsers, MPQ chain and the `data/wotlk/` tables.
 `game/` links to [`shared/game`](../../shared/game), the GDScript both clients share.
-The login, character list and create screens in [`ui/`](ui) are converted from the 3.3.5a GlueXML; the rest of `ui/` is still the 1.12 conversion.
+Every screen in [`ui/`](ui) is converted from the 3.3.5a GlueXML and FrameXML.
 
 ## Requirements
 
@@ -56,7 +56,8 @@ Most of the WotLK protocol and format code is already in the vendored WoWee sour
 | Area | Work |
 | --- | --- |
 | Update fields | `tools/update_fields.py` reports 93 classic names WotLK removed; the game reads none of them now except the honor frame's weekly kill counts, which the 3.3.5 PvP frame replaces. |
-| Interface | Every screen is converted from the 3.3.5a FrameXML (`python3 ../wowgd/tools/framexml/convert.py <dump> . tools/framexml/frames.json`), with the rows and panels 3.3.5 builds from Lua declared under `rows` and `graft` in `frames.json`. Not yet wired: the options category lists, the honor frame (now the PvP frame), arena scoreboards, and the target aura buttons past what the server sends. |
+| Interface | Every screen is converted from the 3.3.5a FrameXML (`python3 ../wowgd/tools/framexml/convert.py <dump> . tools/framexml/frames.json`), with the rows and panels 3.3.5 builds from Lua declared under `rows` and `graft` in `frames.json`. Not yet wired: the options category lists and the target aura buttons past what the server sends. |
+| Features | Gem socketing, the companions and mounts tab, the raid browser, achievement comparison, arena team creation, chat channel moderation and guild rank editing have no frame yet. |
 
 Every `.anim` a model names is read when the model loads; loading them on demand is the open performance item.
 
@@ -72,6 +73,7 @@ Run one with `godot --headless --path . tests/<name>.tscn`; each prints `<name>:
 | `model_check` | A character and a creature model: version 264 geometry from the `.skin` beside the model, and a clip whose keys come from a `.anim` beside it. |
 | `terrain_check` | An Azeroth and a Northrend tile with MH2O water. |
 | `glue_check` | The login screen, every race on the create screen, the world loading round the new character, and the error string for a duplicate name. |
+| `transport_check` | Four zeppelin and boat taxi paths dock, with no step over six yards. |
 
 ## References
 
