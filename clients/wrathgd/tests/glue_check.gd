@@ -72,6 +72,7 @@ const POI_QUEST: int = 747
 const KILL_QUEST: int = 7
 const KILL_QUEST_COUNT: int = 8
 const MACRO_NAME: String = "GlueMacro"
+const MIRROR_IMAGE_SPELL: int = 55342
 const MACRO_BODY: String = "/say glue_check macro"
 const HEROIC_STRIKE: int = 78
 const HEROIC_STRIKE_RAGE: int = 15
@@ -140,6 +141,7 @@ func _run() -> void:
 	WowClient.session.send_chat(WowSession.CHAT_SAY, ".revive")
 	await _frames(60)
 	_capture("user://wotlk_world.png")
+	await _mirror_image()
 	await _use_item()
 	await _open_item()
 	await _bar_toggles()
@@ -215,6 +217,18 @@ func _duplicate_name() -> void:
 	WowClient.session.create_character({"name": CHARACTER})
 	await _until(func() -> bool: return dialog.text == expected,
 			"creating a second %s reports the name in use" % CHARACTER)
+
+
+# Mirror Image's clones ask the server for the caster's look and are redrawn wearing it.
+func _mirror_image() -> void:
+	var looks: Dictionary = _main.world._entities._mirror_looks
+	var before: int = looks.size()
+	WowClient.session.send_chat(WowSession.CHAT_SAY, ".cast %d" % MIRROR_IMAGE_SPELL)
+	if await _until(func() -> bool: return looks.size() > before,
+			"a mirror image takes the caster's look"):
+		var look: Dictionary = looks.values().back()
+		_check(look.get("equipment", PackedInt32Array()).size() > 0,
+				"the mirror image wears the caster's items")
 
 
 # Entering the world as a character flagged for rename asks for the new name first.

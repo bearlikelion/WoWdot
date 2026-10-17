@@ -50,7 +50,7 @@ func watch(entities: Entities, player: Player) -> void:
 
 
 func _on_packet_received(opcode: String, payload: PackedByteArray) -> void:
-	if opcode == "SMSG_PLAY_SPELL_VISUAL" and payload.size() >= 12:
+	if opcode in ["SMSG_PLAY_SPELL_VISUAL", "SMSG_PLAY_SPELL_IMPACT"] and payload.size() >= 12:
 		var effects: Array[Dictionary] = WowAssets.spell_visuals.kit_effects(payload.decode_u32(8))
 		_hang_effects(payload.decode_u64(0), effects, FALLBACK_SECONDS)
 

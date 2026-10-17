@@ -18,6 +18,9 @@ const OWN_NAME_COLOR: Color = Color(1.0, 0.9, 0.55)
 const UNFLAGGED_PLAYER_COLOR: Color = Color(0.3, 0.3, 1.0)
 const DEAD_NAME_COLOR: Color = Color(0.498, 0.498, 0.498)
 const UNIT_FLAG_PVP: int = 0x1000
+const UNIT_FLAG2_MIRROR_IMAGE: int = 0x10
+# The PLAYER_VISIBLE_ITEM slots SMSG_MIRRORIMAGE_DATA lists, in its order.
+const MIRROR_ITEM_SLOTS: Array[int] = [0, 2, 3, 4, 5, 6, 7, 8, 9, 14, 18]
 # The quest marker floats this far over the top line of the nameplate.
 const MARKER_GAP: float = 0.3
 const NAMEPLATE_LINE_HEIGHT: float = 0.3
@@ -65,6 +68,8 @@ var _victims: Dictionary[int, int] = {}
 # Players' visible item entries, and those whose gear still waits on item queries.
 var _worn: Dictionary[int, PackedInt32Array] = {}
 var _dressing: Dictionary[int, bool] = {}
+var _mirror_looks: Dictionary[int, Dictionary] = {}
+var _mirror_asked: Dictionary[int, bool] = {}
 var _quest_query_pending: bool = false
 # Weapons each unit carries and the sheath state they were last hung for.
 var _weapons: Dictionary[int, Array] = {}
@@ -178,7 +183,8 @@ func _on_object_created(guid: int, type_id: int) -> void:
 	var display: int = session.get_field(guid, "UNIT_FIELD_DISPLAYID")
 	match type_id:
 		ObjectType.UNIT:
-			node = WowAssets.creatures.instantiate(display)
+			_request_mirror_look(guid)
+			node = WowAssets.creatures.instantiate(display, _mirror_looks.get(guid, {}))
 			_weapons[guid] = ItemModels.unit_weapons(session, guid)
 			if ItemModels.unit_weapons_pending(session, guid):
 				_dressing[guid] = true
@@ -424,6 +430,8 @@ func _on_packet_received(opcode: String, payload: PackedByteArray) -> void:
 			units[PacketReader.new(payload).packed_guid()] = true
 		else:
 			units.erase(PacketReader.new(payload).packed_guid())
+	elif opcode == "SMSG_MIRRORIMAGE_DATA":
+		_read_mirror_image(PacketReader.new(payload))
 	elif opcode == "SMSG_GAMEOBJECT_CUSTOM_ANIM" and payload.size() >= 12:
 		_play_object_clip(payload.decode_u64(0), "Custom%d" % payload.decode_u32(8))
 	elif opcode == "SMSG_GAMEOBJECT_DESPAWN_ANIM" and payload.size() >= 8:
@@ -453,6 +461,8 @@ func _on_objects_destroyed(guids: PackedInt64Array) -> void:
 		_victims.erase(guid)
 		_worn.erase(guid)
 		_dressing.erase(guid)
+		_mirror_looks.erase(guid)
+		_mirror_asked.erase(guid)
 		_weapons.erase(guid)
 		_sheath_states.erase(guid)
 		_mounts.erase(guid)
@@ -498,6 +508,7 @@ func add_nameplate(guid: int, node: Node3D) -> void:
 func _on_object_updated(guid: int) -> void:
 	if guid == WowClient.session.get_player_guid():
 		_refresh_quest_givers()
+	_request_mirror_look(guid)
 	var node: Node3D = _nodes.get(guid)
 	if node == null or not _bounds.has(guid):
 		return
@@ -658,6 +669,51 @@ func _look_pending(guid: int) -> bool:
 	if session.get_object_type(guid) == ObjectType.PLAYER:
 		return CharacterModels.player_look(session, guid)["pending"]
 	return ItemModels.unit_weapons_pending(session, guid)
+
+
+# The clone aura lands after the image is created, so the flag is checked on updates too.
+func _request_mirror_look(guid: int) -> void:
+	var session: WowSession = WowClient.session
+	if _mirror_asked.has(guid) or not PacketReader.wotlk \
+	or not session.get_field(guid, "UNIT_FIELD_FLAGS_2") & UNIT_FLAG2_MIRROR_IMAGE:
+		return
+	_mirror_asked[guid] = true
+	var query: PackedByteArray = PackedByteArray()
+	query.resize(8)
+	query.encode_u64(0, guid)
+	session.send_packet("CMSG_GET_MIRRORIMAGE_DATA", query)
+
+
+# A creature caster ends after its class; a player caster adds looks, guild and worn items.
+func _read_mirror_image(reader: PacketReader) -> void:
+	var guid: int = reader.u64()
+	reader.u32()
+	var look: Dictionary = {"race": reader.u8(), "gender": reader.u8()}
+	reader.u8()
+	if reader.remaining() > 0:
+		look["skin"] = reader.u8()
+		look["face"] = reader.u8()
+		look["hair_style"] = reader.u8()
+		look["hair_color"] = reader.u8()
+		look["facial_hair"] = reader.u8()
+		reader.u32()
+		var equipment: PackedInt32Array = []
+		equipment.resize(CharacterModels.EquipSlot.size())
+		for slot: int in MIRROR_ITEM_SLOTS:
+			var display: int = reader.u32()
+			if slot == CharacterModels.BACK_SLOT:
+				look["cape"] = display
+			else:
+				equipment[CharacterModels.INVENTORY_SLOTS[slot]] = display
+		look["equipment"] = equipment
+	var session: WowSession = WowClient.session
+	var motion: RemoteMotion = _motions.get(guid)
+	_on_objects_destroyed(PackedInt64Array([guid]))
+	_mirror_looks[guid] = look
+	_mirror_asked[guid] = true
+	_on_object_created(guid, session.get_object_type(guid))
+	if motion and _nodes.has(guid):
+		_motions[guid] = motion
 
 
 # Re-dressing keeps a running player's motion, so the new model keeps moving.
