@@ -188,6 +188,16 @@ func set_item(
 		add_line(WowStrings.get_text("DURABILITY_TEMPLATE") % [
 			session.get_field(item, "ITEM_FIELD_DURABILITY"), durability,
 		])
+	var colors: PackedInt32Array = Gems.socket_colors(item_entry)
+	for socket: int in colors.size():
+		var enchant: int = Gems.socket_enchant(item, socket) if item else 0
+		if enchant != 0:
+			add_line(Gems.enchant_name(enchant))
+		else:
+			add_line(WowStrings.get_text(Gems.SOCKET_NAMES[colors[socket] as Gems.GemColor]), GRAY)
+	var bonus: int = info.get("socket_bonus", 0)
+	if bonus != 0:
+		add_line(WowStrings.get_text("ITEM_SOCKET_BONUS") % Gems.enchant_name(bonus), GRAY)
 	var required: int = info["required_level"]
 	if required > 1:
 		var level: int = session.get_field(session.get_player_guid(), "UNIT_FIELD_LEVEL")

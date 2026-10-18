@@ -1,0 +1,1410 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/item_socketing_frame.gd" id="1"]
+[ext_resource type="Script" path="res://ui/wow/wow_scroll_frame.gd" id="2"]
+[ext_resource type="Script" path="res://ui/wow/wow_button.gd" id="3"]
+[ext_resource type="Script" path="res://ui/wow/wow_backdrop.gd" id="4"]
+
+[sub_resource type="WowTexture" id="WowTexture_1"]
+file = "Interface\\ItemSocketingFrame\\UI-ItemSocketingFrame.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_2"]
+file = "Interface\\ItemSocketingFrame\\UI-ItemSocketingFrame-ScrollBar.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = SubResource("WowTexture_2")
+region = Rect2(0, 0, 30, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
+atlas = SubResource("WowTexture_2")
+region = Rect2(34, 0, 30, 5)
+
+[sub_resource type="WowTexture" id="WowTexture_5"]
+file = "Interface\\Buttons\\UI-ScrollBar-Knob.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
+atlas = SubResource("WowTexture_5")
+region = Rect2(6.4, 4, 19.2, 24)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7"]
+
+[sub_resource type="WowTexture" id="WowTexture_8"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollUpButton-Up.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9"]
+atlas = SubResource("WowTexture_8")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_10"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollUpButton-Down.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11"]
+atlas = SubResource("WowTexture_10")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_12"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollUpButton-Disabled.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13"]
+atlas = SubResource("WowTexture_12")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_14"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollUpButton-Highlight.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15"]
+atlas = SubResource("WowTexture_14")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_16"]
+blend_mode = 1
+
+[sub_resource type="WowTexture" id="WowTexture_17"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Up.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18"]
+atlas = SubResource("WowTexture_17")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_19"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Down.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20"]
+atlas = SubResource("WowTexture_19")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_21"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Disabled.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22"]
+atlas = SubResource("WowTexture_21")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_23"]
+file = "Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-Highlight.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24"]
+atlas = SubResource("WowTexture_23")
+region = Rect2(6.4, 8, 19.2, 16)
+
+[sub_resource type="WowTexture" id="WowTexture_25"]
+file = "Interface\\Tooltips\\UI-Tooltip-Background.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_26"]
+file = "Interface\\Tooltips\\UI-Tooltip-Border.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_27"]
+file = "Interface\\TargetingFrame\\UI-TargetingFrame-BarFill.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_28"]
+file = "Interface\\ItemSocketingFrame\\UI-ItemSockets.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_29"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(73, 0, 73, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(0, 0, 73, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(184, 182, 72, 74)
+
+[sub_resource type="WowTexture" id="WowTexture_32"]
+file = "Interface\\Buttons\\UI-Quickslot-Depress.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_33"]
+file = "Interface\\Buttons\\ButtonHilight-Square.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(102, 103, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(142, 0, 52, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(194, 0, 60, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37"]
+atlas = SubResource("WowTexture_28")
+region = Rect2(0, 55, 73, 46)
+
+[sub_resource type="WowTexture" id="WowTexture_38"]
+file = "Interface\\Buttons\\UI-Panel-Button-Up.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_39"]
+atlas = SubResource("WowTexture_38")
+region = Rect2(0, 0, 12, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40"]
+atlas = SubResource("WowTexture_38")
+region = Rect2(68, 0, 12, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41"]
+atlas = SubResource("WowTexture_38")
+region = Rect2(12, 0, 56, 22)
+
+[sub_resource type="WowTexture" id="WowTexture_42"]
+file = "Interface\\Buttons\\UI-Panel-Button-Highlight.blp"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43"]
+atlas = SubResource("WowTexture_42")
+region = Rect2(0, 0, 80, 22)
+
+[sub_resource type="WowTexture" id="WowTexture_44"]
+file = "Interface\\Buttons\\UI-Panel-MinimizeButton-Up.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_45"]
+file = "Interface\\Buttons\\UI-Panel-MinimizeButton-Down.blp"
+
+[sub_resource type="WowTexture" id="WowTexture_46"]
+file = "Interface\\Buttons\\UI-Panel-MinimizeButton-Highlight.blp"
+
+[node name="ItemSocketingFrame" type="Control"]
+script = ExtResource("1")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 0
+offset_top = 104
+offset_right = 354
+offset_bottom = 571
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 0
+
+[node name="ItemSocketingFramePortrait" type="TextureRect" parent="."]
+unique_name_in_owner = true
+offset_left = 7
+offset_top = 6
+offset_right = 67
+offset_bottom = 66
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Texture" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 512
+offset_bottom = 512
+mouse_filter = 2
+texture = SubResource("WowTexture_1")
+expand_mode = 1
+
+[node name="FontString" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 15
+offset_top = 18
+offset_right = 15
+offset_bottom = 30
+grow_horizontal = 2
+grow_vertical = 1
+mouse_filter = 2
+theme_type_variation = &"GameFontNormal"
+text = "Item Socketing"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemSocketingScrollFrame" type="Control" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2")
+offset_left = 32
+offset_top = 89
+offset_right = 301
+offset_bottom = 344
+mouse_filter = 0
+
+[node name="ItemSocketingScrollFrameTop" type="TextureRect" parent="ItemSocketingScrollFrame"]
+unique_name_in_owner = true
+offset_left = 120
+offset_top = 0
+offset_right = 149
+offset_bottom = 256
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3")
+expand_mode = 1
+
+[node name="ItemSocketingScrollFrameBottom" type="TextureRect" parent="ItemSocketingScrollFrame"]
+unique_name_in_owner = true
+offset_left = 120
+offset_top = 256
+offset_right = 149
+offset_bottom = 261
+mouse_filter = 2
+texture = SubResource("AtlasTexture_4")
+expand_mode = 1
+
+[node name="ItemSocketingScrollFrameScrollBar" type="VSlider" parent="ItemSocketingScrollFrame"]
+unique_name_in_owner = true
+offset_left = 275
+offset_top = 16
+offset_right = 291
+offset_bottom = 239
+mouse_filter = 0
+theme_override_icons/grabber = SubResource("AtlasTexture_6")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_6")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_7")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_7")
+max_value = 0.0
+step = 0.0
+
+[node name="ItemSocketingScrollFrameScrollBarScrollUpButton" type="TextureButton" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar"]
+unique_name_in_owner = true
+script = ExtResource("3")
+offset_left = -1
+offset_top = -16
+offset_right = 17
+offset_bottom = 0
+ignore_texture_size = true
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollUpButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+mouse_filter = 2
+texture = SubResource("AtlasTexture_9")
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollUpButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_11")
+expand_mode = 1
+
+[node name="DisabledTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollUpButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_13")
+expand_mode = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollUpButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_15")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingScrollFrameScrollBarScrollDownButton" type="TextureButton" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar"]
+unique_name_in_owner = true
+script = ExtResource("3")
+offset_left = -1
+offset_top = 223
+offset_right = 17
+offset_bottom = 239
+ignore_texture_size = true
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollDownButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+mouse_filter = 2
+texture = SubResource("AtlasTexture_18")
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollDownButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_20")
+expand_mode = 1
+
+[node name="DisabledTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollDownButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_22")
+expand_mode = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameScrollBar/ItemSocketingScrollFrameScrollBarScrollDownButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 18
+offset_bottom = 16
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_24")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingScrollFrameClip" type="Control" parent="ItemSocketingScrollFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="ItemSocketingScrollChild" type="Control" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 250
+mouse_filter = 2
+
+[node name="ItemSocketingDescription" type="Control" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 250
+mouse_filter = 2
+
+[node name="Backdrop" type="Control" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+script = ExtResource("4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+background = SubResource("WowTexture_25")
+edge = SubResource("WowTexture_26")
+tile = true
+tile_size = 16
+edge_size = 16
+insets = Vector4(5, 5, 5, 5)
+
+[node name="ItemSocketingDescriptionTextLeft1" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 10
+offset_right = 10
+offset_bottom = 24
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipHeaderText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight1" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 10
+offset_right = 50
+offset_bottom = 24
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipHeaderText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft2" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 26
+offset_right = 10
+offset_bottom = 38
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight2" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 26
+offset_right = 50
+offset_bottom = 38
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft3" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 40
+offset_right = 10
+offset_bottom = 52
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight3" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 40
+offset_right = 50
+offset_bottom = 52
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft4" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 54
+offset_right = 10
+offset_bottom = 66
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight4" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 54
+offset_right = 50
+offset_bottom = 66
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft5" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 68
+offset_right = 10
+offset_bottom = 80
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight5" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 68
+offset_right = 50
+offset_bottom = 80
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft6" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 82
+offset_right = 10
+offset_bottom = 94
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight6" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 82
+offset_right = 50
+offset_bottom = 94
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft7" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 96
+offset_right = 10
+offset_bottom = 108
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight7" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 96
+offset_right = 50
+offset_bottom = 108
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextLeft8" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 10
+offset_top = 110
+offset_right = 10
+offset_bottom = 122
+grow_horizontal = 1
+grow_vertical = 1
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTextRight8" type="Label" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 50
+offset_top = 110
+offset_right = 50
+offset_bottom = 122
+grow_horizontal = 0
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"GameTooltipText"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="ItemSocketingDescriptionTexture1" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture2" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture3" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture4" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture5" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture6" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture7" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture8" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture9" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionTexture10" type="TextureRect" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 12
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingDescriptionStatusBar" type="TextureProgressBar" parent="ItemSocketingScrollFrame/ItemSocketingScrollFrameClip/ItemSocketingScrollChild/ItemSocketingDescription"]
+unique_name_in_owner = true
+offset_left = 2
+offset_top = 251
+offset_right = 257
+offset_bottom = 259
+visible = false
+mouse_filter = 2
+texture_progress = SubResource("WowTexture_27")
+nine_patch_stretch = true
+max_value = 1.0
+step = 0.0
+value = 1.0
+
+[node name="ItemSocketingSocket1" type="TextureButton" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -20
+offset_top = -77
+offset_right = 20
+offset_bottom = -37
+ignore_texture_size = true
+
+[node name="ItemSocketingSocket1Right" type="TextureRect" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = 25
+offset_top = -12.5
+offset_right = 98
+offset_bottom = 42.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_29")
+expand_mode = 1
+
+[node name="ItemSocketingSocket1Left" type="TextureRect" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = -58
+offset_top = -12.5
+offset_right = 15
+offset_bottom = 42.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_30")
+expand_mode = 1
+
+[node name="Texture" type="TextureRect" parent="ItemSocketingSocket1"]
+offset_left = -16
+offset_top = -17
+offset_right = 56
+offset_bottom = 57
+mouse_filter = 2
+texture = SubResource("AtlasTexture_31")
+expand_mode = 1
+
+[node name="ItemSocketingSocket1Background" type="TextureRect" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = -1.5
+offset_top = -2
+offset_right = 41.5
+offset_bottom = 42
+mouse_filter = 2
+texture = SubResource("WowTexture_28")
+expand_mode = 1
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingSocket1"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingSocket1"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_32")
+expand_mode = 1
+
+[node name="ItemSocketingSocket1IconTexture" type="TextureRect" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = 1
+offset_top = 1
+offset_right = 39
+offset_bottom = 39
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingSocket1Color" type="Label" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = 20
+offset_top = 15
+offset_right = 20
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"TextStatusBarText"
+text = "Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingSocket1"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_33")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket1Shine" type="Control" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = 0.5
+offset_top = 1.5
+offset_right = 37.5
+offset_bottom = 38.5
+mouse_filter = 2
+
+[node name="ItemSocketingSocket1Shine1" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket1Shine2" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket1Shine3" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket1Shine4" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket1BracketFrame" type="Control" parent="ItemSocketingSocket1"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="ItemSocketingSocket1BracketFrameClosedBracket" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1BracketFrame"]
+unique_name_in_owner = true
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 46.5
+offset_bottom = 46.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_35")
+expand_mode = 1
+
+[node name="ItemSocketingSocket1BracketFrameOpenBracket" type="TextureRect" parent="ItemSocketingSocket1/ItemSocketingSocket1BracketFrame"]
+unique_name_in_owner = true
+offset_left = -10.5
+offset_top = -7.5
+offset_right = 50.5
+offset_bottom = 49.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_36")
+expand_mode = 1
+
+[node name="ItemSocketingSocket2" type="TextureButton" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 60
+offset_top = -77
+offset_right = 100
+offset_bottom = -37
+ignore_texture_size = true
+
+[node name="ItemSocketingSocket2Right" type="TextureRect" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = 25
+offset_top = -12.5
+offset_right = 98
+offset_bottom = 42.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_29")
+expand_mode = 1
+
+[node name="ItemSocketingSocket2Left" type="TextureRect" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = -58
+offset_top = -3
+offset_right = 15
+offset_bottom = 43
+mouse_filter = 2
+texture = SubResource("AtlasTexture_37")
+expand_mode = 1
+
+[node name="Texture" type="TextureRect" parent="ItemSocketingSocket2"]
+offset_left = -16
+offset_top = -17
+offset_right = 56
+offset_bottom = 57
+mouse_filter = 2
+texture = SubResource("AtlasTexture_31")
+expand_mode = 1
+
+[node name="ItemSocketingSocket2Background" type="TextureRect" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = -1.5
+offset_top = -2
+offset_right = 41.5
+offset_bottom = 42
+mouse_filter = 2
+texture = SubResource("WowTexture_28")
+expand_mode = 1
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingSocket2"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingSocket2"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_32")
+expand_mode = 1
+
+[node name="ItemSocketingSocket2IconTexture" type="TextureRect" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = 1
+offset_top = 1
+offset_right = 39
+offset_bottom = 39
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingSocket2Color" type="Label" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = 20
+offset_top = 15
+offset_right = 20
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"TextStatusBarText"
+text = "Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingSocket2"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_33")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket2Shine" type="Control" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = 0.5
+offset_top = 1.5
+offset_right = 37.5
+offset_bottom = 38.5
+mouse_filter = 2
+
+[node name="ItemSocketingSocket2Shine1" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket2Shine2" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket2Shine3" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket2Shine4" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket2BracketFrame" type="Control" parent="ItemSocketingSocket2"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="ItemSocketingSocket2BracketFrameClosedBracket" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2BracketFrame"]
+unique_name_in_owner = true
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 46.5
+offset_bottom = 46.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_35")
+expand_mode = 1
+
+[node name="ItemSocketingSocket2BracketFrameOpenBracket" type="TextureRect" parent="ItemSocketingSocket2/ItemSocketingSocket2BracketFrame"]
+unique_name_in_owner = true
+offset_left = -10.5
+offset_top = -7.5
+offset_right = 50.5
+offset_bottom = 49.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_36")
+expand_mode = 1
+
+[node name="ItemSocketingSocket3" type="TextureButton" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 140
+offset_top = -77
+offset_right = 180
+offset_bottom = -37
+ignore_texture_size = true
+
+[node name="ItemSocketingSocket3Right" type="TextureRect" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = 25
+offset_top = -12.5
+offset_right = 98
+offset_bottom = 42.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_29")
+expand_mode = 1
+
+[node name="ItemSocketingSocket3Left" type="TextureRect" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = -58
+offset_top = -3
+offset_right = 15
+offset_bottom = 43
+mouse_filter = 2
+texture = SubResource("AtlasTexture_37")
+expand_mode = 1
+
+[node name="Texture" type="TextureRect" parent="ItemSocketingSocket3"]
+offset_left = -16
+offset_top = -17
+offset_right = 56
+offset_bottom = 57
+mouse_filter = 2
+texture = SubResource("AtlasTexture_31")
+expand_mode = 1
+
+[node name="ItemSocketingSocket3Background" type="TextureRect" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = -1.5
+offset_top = -2
+offset_right = 41.5
+offset_bottom = 42
+mouse_filter = 2
+texture = SubResource("WowTexture_28")
+expand_mode = 1
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingSocket3"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingSocket3"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_32")
+expand_mode = 1
+
+[node name="ItemSocketingSocket3IconTexture" type="TextureRect" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = 1
+offset_top = 1
+offset_right = 39
+offset_bottom = 39
+mouse_filter = 2
+expand_mode = 1
+
+[node name="ItemSocketingSocket3Color" type="Label" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = 20
+offset_top = 15
+offset_right = 20
+offset_bottom = 25
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+theme_type_variation = &"TextStatusBarText"
+text = "Color"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingSocket3"]
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_33")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket3Shine" type="Control" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = 0.5
+offset_top = 1.5
+offset_right = 37.5
+offset_bottom = 38.5
+mouse_filter = 2
+
+[node name="ItemSocketingSocket3Shine1" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket3Shine2" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket3Shine3" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket3Shine4" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3Shine"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 12
+offset_right = 25
+offset_bottom = 25
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_34")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingSocket3BracketFrame" type="Control" parent="ItemSocketingSocket3"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="ItemSocketingSocket3BracketFrameClosedBracket" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3BracketFrame"]
+unique_name_in_owner = true
+offset_left = -6.5
+offset_top = -6.5
+offset_right = 46.5
+offset_bottom = 46.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_35")
+expand_mode = 1
+
+[node name="ItemSocketingSocket3BracketFrameOpenBracket" type="TextureRect" parent="ItemSocketingSocket3/ItemSocketingSocket3BracketFrame"]
+unique_name_in_owner = true
+offset_left = -10.5
+offset_top = -7.5
+offset_right = 50.5
+offset_bottom = 49.5
+mouse_filter = 2
+texture = SubResource("AtlasTexture_36")
+expand_mode = 1
+
+[node name="ItemSocketingSocketButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+layout_mode = 1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -172
+offset_top = -55
+offset_right = -10
+offset_bottom = -33
+ignore_texture_size = true
+
+[node name="ItemSocketingSocketButtonLeft" type="TextureRect" parent="ItemSocketingSocketButton"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 12
+offset_bottom = 22
+mouse_filter = 2
+texture = SubResource("AtlasTexture_39")
+expand_mode = 1
+
+[node name="ItemSocketingSocketButtonRight" type="TextureRect" parent="ItemSocketingSocketButton"]
+unique_name_in_owner = true
+offset_left = 150
+offset_top = 0
+offset_right = 162
+offset_bottom = 22
+mouse_filter = 2
+texture = SubResource("AtlasTexture_40")
+expand_mode = 1
+
+[node name="ItemSocketingSocketButtonMiddle" type="TextureRect" parent="ItemSocketingSocketButton"]
+unique_name_in_owner = true
+offset_left = 12
+offset_top = 0
+offset_right = 150
+offset_bottom = 22
+mouse_filter = 2
+texture = SubResource("AtlasTexture_41")
+expand_mode = 1
+
+[node name="ItemSocketingSocketButtonText" type="Label" parent="ItemSocketingSocketButton"]
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 22
+mouse_filter = 2
+theme_type_variation = &"GameFontNormal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingSocketButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 22
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_43")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")
+
+[node name="ItemSocketingCloseButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+layout_mode = 1
+anchor_left = 1
+anchor_right = 1
+offset_left = -33
+offset_top = 9
+offset_right = -1
+offset_bottom = 41
+ignore_texture_size = true
+
+[node name="NormalTexture" type="TextureRect" parent="ItemSocketingCloseButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+texture = SubResource("WowTexture_44")
+expand_mode = 1
+
+[node name="PushedTexture" type="TextureRect" parent="ItemSocketingCloseButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_45")
+expand_mode = 1
+
+[node name="HighlightTexture" type="TextureRect" parent="ItemSocketingCloseButton"]
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+visible = false
+mouse_filter = 2
+texture = SubResource("WowTexture_46")
+expand_mode = 1
+material = SubResource("CanvasItemMaterial_16")

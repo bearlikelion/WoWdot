@@ -527,6 +527,11 @@
    "frame": "TargetDebuffFrameTemplate",
    "out": "ui/target_debuff_frame.tscn",
    "template": true
+  },
+  {
+   "frame": "ItemSocketingFrame",
+   "out": "ui/item_socketing_frame.tscn",
+   "script": "res://ui/item_socketing_frame.gd"
   }
  ],
  "graft": {

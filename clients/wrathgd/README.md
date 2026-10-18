@@ -57,7 +57,7 @@ Most of the WotLK protocol and format code is already in the vendored WoWee sour
 | --- | --- |
 | Update fields | `tools/update_fields.py` reports 93 classic names WotLK removed; the game reads none of them now except the honor frame's weekly kill counts, which the 3.3.5 PvP frame replaces. |
 | Interface | Every screen is converted from the 3.3.5a FrameXML (`python3 ../wowgd/tools/framexml/convert.py <dump> . tools/framexml/frames.json`), with the rows and panels 3.3.5 builds from Lua declared under `rows` and `graft` in `frames.json`. Not yet wired: the options category lists and the target aura buttons past what the server sends. |
-| Features | Gem socketing, the companions and mounts tab, the raid browser, achievement comparison, arena team creation, chat channel moderation and guild rank editing have no frame yet. |
+| Features | The companions and mounts tab, the raid browser, achievement comparison, arena team creation, chat channel moderation and guild rank editing have no frame yet. |
 
 Every `.anim` a model names is read when the model loads; loading them on demand is the open performance item.
 

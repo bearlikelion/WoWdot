@@ -12,6 +12,7 @@ const CENTER_POSITION: Vector2 = Vector2(384.0, 104.0)
 const ITEM_TEXT_SCENE: String = "res://ui/item_text_frame.tscn"
 const PANELS: Dictionary[StringName, Array] = {
 	&"CharacterFrame": [Area.LEFT, 2],
+	&"ItemSocketingFrame": [Area.LEFT, 0],
 	&"SpellBookFrame": [Area.LEFT, 0],
 	&"TalentFrame": [Area.LEFT, 6],
 	&"QuestLogFrame": [Area.LEFT, 0],

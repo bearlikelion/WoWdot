@@ -103,6 +103,7 @@ var _chat_hover_time: float = 0.0
 @onready var _friends: FriendsFrame = _panels.get_node("%FriendsFrame")
 @onready var _lfd: LFDParentFrame = _panels.get_node("%LFDParentFrame")
 @onready var _achievement_frame: AchievementFrame = _panels.get_node("%AchievementFrame")
+@onready var _item_socketing: ItemSocketingFrame = _panels.get_node("%ItemSocketingFrame")
 @onready var _pvp: PVPParentFrame = _panels.get_node("%PVPParentFrame")
 @onready var _guild_bank: GuildBankFrame = _panels.get_node("%GuildBankFrame")
 @onready var _calendar: CalendarFrame = _panels.get_node("%CalendarFrame")
@@ -290,6 +291,7 @@ func _ready() -> void:
 	WowClient.session.quest_kill_added.connect(_on_quest_kill_added)
 	WowClient.session.quest_completed.connect(_on_quest_completed)
 	_character.item_hovered.connect(_on_equipped_item_hovered)
+	_character.item_used.connect(_on_equipped_item_used)
 	_character.item_left.connect(_hide_tooltip)
 	_side_bars.action_used.connect(action_used.emit)
 	_casting_bar_top = _casting_bar.offset_top
@@ -413,6 +415,21 @@ func _update_boss_frames() -> void:
 	var units: Array[int] = WowClient.encounter.units
 	for i: int in _boss_frames.size():
 		_boss_frames[i].show_unit(units[i] if i < units.size() else 0)
+
+
+# The SOCKETITEM modified click, shift with the right button, opens socketing for a socketed item.
+func _socket_item(item: int) -> bool:
+	if not Input.is_key_pressed(KEY_SHIFT) or Gems.socket_colors(Inventory.entry(item)).is_empty():
+		return false
+	_item_socketing.open(item)
+	_panels.show_panel(_item_socketing)
+	return true
+
+
+func _on_equipped_item_used(slot: Inventory.Slot) -> void:
+	var item: int = Inventory.equipped(slot)
+	if item != 0:
+		_socket_item(item)
 
 
 func show_target(guid: int) -> void:
@@ -956,6 +973,8 @@ func use_container_item(bag: int, slot: int) -> void:
 	var item: int = Inventory.container_item(bag, slot)
 	var item_entry: int = Inventory.entry(item)
 	if item_entry == 0:
+		return
+	if _socket_item(item):
 		return
 	if _merchant.vendor() != 0:
 		_merchant.sell(item)

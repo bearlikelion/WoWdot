@@ -536,6 +536,9 @@ bool ItemQueryResponseParser::parse(network::Packet& packet, ItemQueryResponseDa
         packet.readUInt32();
         // socketBonus (enchantmentId)
         data.socketBonus = packet.readUInt32();
+        if (packet.hasRemaining(4)) {
+            data.gemProperties = packet.readUInt32();
+        }
     }
 
     data.valid = !data.name.empty();

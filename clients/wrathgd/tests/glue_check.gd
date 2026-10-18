@@ -73,6 +73,9 @@ const KILL_QUEST: int = 7
 const KILL_QUEST_COUNT: int = 8
 const MACRO_NAME: String = "GlueMacro"
 const MIRROR_IMAGE_SPELL: int = 55342
+# Southshore Sneakers, a red and a blue socket, with a red and a blue gem to fill them.
+const SOCKETED_ITEM: int = 29318
+const GEMS: Array[int] = [39900, 39919]
 const MACRO_BODY: String = "/say glue_check macro"
 const HEROIC_STRIKE: int = 78
 const HEROIC_STRIKE_RAGE: int = 15
@@ -161,6 +164,7 @@ func _run() -> void:
 	if await _teleport("Wintergrasp", NORTHREND):
 		await _vehicle()
 		await _transport_sync()
+	await _socketing()
 	await _server_notices()
 	await _channel_pane()
 	await _macro_account_data()
@@ -217,6 +221,39 @@ func _duplicate_name() -> void:
 	WowClient.session.create_character({"name": CHARACTER})
 	await _until(func() -> bool: return dialog.text == expected,
 			"creating a second %s reports the name in use" % CHARACTER)
+
+
+# Shift right-clicking a socketed item opens socketing; two dropped gems go in with one press.
+func _socketing() -> void:
+	var session: WowSession = WowClient.session
+	for entry: int in [SOCKETED_ITEM] + GEMS:
+		session.send_chat(WowSession.CHAT_SAY, ".additem %d" % entry)
+		if not await _until(func() -> bool: return Inventory.find_item(entry).x >= 0 \
+				and not session.get_item_info(entry).is_empty(), "item %d arrives" % entry):
+			return
+	var at: Vector2i = Inventory.find_item(SOCKETED_ITEM)
+	var item: int = Inventory.container_item(at.x, at.y)
+	var frame: ItemSocketingFrame = get_tree().root.find_child("ItemSocketingFrame", true, false)
+	frame.show()
+	frame.open(item)
+	await _frames(5)
+	_check(Gems.socket_colors(SOCKETED_ITEM).size() == 2, "the sneakers show two sockets")
+	for i: int in GEMS.size():
+		var gem: Vector2i = Inventory.find_item(GEMS[i])
+		frame.place_gem(Inventory.wire_address(gem.x, gem.y), i)
+	var button: BaseButton = frame.get_node("%ItemSocketingSocketButton")
+	_check(not button.disabled, "placed gems enable Socket Gems")
+	button.pressed.emit()
+	if await _until(func() -> bool: return Gems.socket_enchant(item, 1) != 0,
+			"the server sockets the gems"):
+		_check(Gems.enchant_gem(Gems.socket_enchant(item, 0)) == GEMS[0],
+				"the red socket holds the red gem")
+	_capture("user://wotlk_socketing.png")
+	frame.close_requested.emit()
+	# The gems are used up; the sneakers would pile up run after run.
+	Inventory.destroy(Inventory.wire_address(at.x, at.y), 1)
+	await _until(func() -> bool: return Inventory.container_item(at.x, at.y) == 0,
+			"the sneakers are destroyed")
 
 
 # Mirror Image's clones ask the server for the caster's look and are redrawn wearing it.
